@@ -1,0 +1,19 @@
+Find com port device
+sudo dmesg | grep tty
+[37612.100119] usb 1-2.2: pl2303 converter now attached to ttyUSB0
+
+Determine group access
+stat /dev/ttyUSB0
+  File: /dev/ttyUSB0
+  Size: 0               Blocks: 0          IO Block: 4096   キャラクタスペシャルファイル
+Device: 0,7     Inode: 1279        Links: 1     Device type: 188,0
+Access: (0660/crw-rw----)  Uid: (    0/    root)   Gid: (  984/    uucp)
+Access: 2026-08-13 06:20:24.464568121 -0400
+Modify: 2026-08-13 06:20:24.464568121 -0400
+Change: 2026-08-13 06:20:24.464568121 -0400
+ Birth: 2026-08-13 06:20:24.424568565 -0400
+
+Add user to group
+sudo usermod -aG uucp $USER
+
+Reboot
