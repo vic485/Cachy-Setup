@@ -7,4 +7,4 @@ fi
 
 # Set proper jp keyboard and install mozc
 localectl set-keymap jp106
-paru -S fcitx5 fcitx5-mozc fcitx5-configtool
+pacman -S fcitx5 fcitx5-mozc fcitx5-configtool
